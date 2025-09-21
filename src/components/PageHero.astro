@@ -1,0 +1,192 @@
+---
+export interface Props {
+  title: string;
+  subtitle?: string;
+  badge?: string;
+  features?: Array<{
+    icon: string;
+    text: string;
+  }>;
+  variant?: 'default' | 'grid' | 'centered';
+  showCard?: boolean;
+  cardContent?: any;
+}
+
+const {
+  title,
+  subtitle,
+  badge,
+  features = [],
+  variant = 'default',
+  showCard = false,
+  cardContent
+} = Astro.props;
+---
+
+<section class={`page-hero ${variant}`}>
+  <div class="hero-content">
+    <div class="container">
+      {variant === 'grid' ? (
+        <div class="hero-grid">
+          <div class="hero-text">
+            {badge && <span class="hero-badge">{badge}</span>}
+            <h1>{title}</h1>
+            {subtitle && <p class="hero-subtitle">{subtitle}</p>}
+            {features.length > 0 && (
+              <div class="hero-features">
+                {features.map(feature => (
+                  <div class="feature">
+                    <span class="icon">{feature.icon}</span>
+                    <span>{feature.text}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          {showCard && (
+            <div class="hero-visual">
+              <slot name="card" />
+            </div>
+          )}
+        </div>
+      ) : (
+        <div class="hero-centered">
+          {badge && <span class="hero-badge">{badge}</span>}
+          <h1>{title}</h1>
+          {subtitle && <p class="hero-subtitle">{subtitle}</p>}
+          {features.length > 0 && (
+            <div class="hero-features">
+              {features.map(feature => (
+                <div class="feature">
+                  <span class="icon">{feature.icon}</span>
+                  <span>{feature.text}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, var(--fern-green), var(--hunter-green));
+    color: white;
+    padding: 8rem 0 4rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+  }
+
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, hsla(var(--brunswick-green-hsl), 0.1), transparent);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Grid Layout */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  /* Centered Layout */
+  .hero-centered {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: inline-block;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    opacity: 0.95;
+    margin-bottom: 2rem;
+  }
+
+  .hero-features {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-centered .hero-features {
+    justify-content: center;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.75rem 1rem;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+  }
+
+  .feature .icon {
+    font-size: 1.2rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .page-hero {
+      padding: 6rem 0 3rem;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .hero-features {
+      gap: 1rem;
+      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .centered .hero-features {
+      align-items: center;
+    }
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+</style>

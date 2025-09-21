@@ -1,0 +1,570 @@
+---
+---
+
+<section id="contato" class="contact-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Entre em Contato</h2>
+      <p>Estamos prontos para atender você e cuidar do seu veículo</p>
+    </div>
+
+    <!-- Informações em Duas Colunas -->
+    <div class="contact-info-grid">
+      <!-- Coluna 1: Informações de Contato -->
+      <div class="contact-info-section">
+        <h3>💬 Entre em Contato</h3>
+
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-details">
+            <h4>Telefone</h4>
+            <p>
+              <a href="tel:+5511994582626" class="phone-link">(11) 9 9458-2626</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div class="contact-details">
+            <h4>WhatsApp</h4>
+            <p>
+              <a
+                href="https://wa.me/5511994582626?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20meu%20veículo."
+                target="_blank"
+                rel="noopener"
+                class="whatsapp-link"
+              >
+                Falar no WhatsApp
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">🕒</div>
+          <div class="contact-details">
+            <h4>Horário de Funcionamento</h4>
+            <p>Segunda a Sexta: 8h às 18h<br>Sábado: 8h às 18h</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-details">
+            <h4>E-mail</h4>
+            <p>
+              <a href="mailto:contato@pandacar.com.br" class="email-link">contato@pandacar.com.br</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna 2: Localização e Como Chegar -->
+      <div class="location-info-section">
+        <h3>📍 Nossa Localização</h3>
+
+        <div class="address-card">
+          <div class="contact-icon">📍</div>
+          <div class="address-info">
+            <h4>Endereço</h4>
+            <p><strong>Rua Basilio da Gama, 12 - Veloso</strong></p>
+            <p>Osasco, SP - CEP: 06144-370</p>
+            <a
+              href="https://maps.google.com/?q=Rua+Basilio+da+Gama+12+Veloso+Osasco+SP"
+              target="_blank"
+              rel="noopener"
+              class="maps-link"
+              aria-label="Ver localização no Google Maps"
+            >
+              📱 Abrir no Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="directions-card">
+          <div class="contact-icon">🎯</div>
+          <div class="directions-info">
+            <h4>Como Chegar</h4>
+            <p><strong>Fácil acesso por:</strong></p>
+            <ul class="directions-list">
+              <li>🚆 Linha 8-Diamante (CPTM)</li>
+              <li>🚌 Terminal Rodoviário de Osasco</li>
+              <li>🛣️ Marginal Tietê</li>
+              <li>🛤️ Rodovia Raposo Tavares</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mapa em Destaque (Abaixo das Informações) -->
+    <div class="maps-section">
+      <h3>🗺️ Encontre Nossa Oficina</h3>
+      <div class="maps-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0707625743717!2d-46.797863!3d-23.5659019!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cefff1c2e0a627%3A0x802b15e8615b62d6!2sOficina%20PandaCar%3A%20Funilaria%20e%20pintura%20automotiva!5e0!3m2!1spt-BR!2sbr!4v1758378071257!5m2!1spt-BR!2sbr"
+          width="100%"
+          height="400"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localização PandaCar - Funilaria e Pintura Automotiva"
+          aria-label="Mapa com a localização da PandaCar em Osasco"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- Formulário de Orçamento -->
+    <div class="quote-form-container">
+      <h3>📋 Solicite um Orçamento</h3>
+      <form id="orcamento" class="quote-form">
+        <div class="form-group">
+          <label for="nome">Nome Completo</label>
+          <input type="text" id="nome" name="nome" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" required>
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="veiculo">Veículo (Marca, Modelo, Ano)</label>
+          <input type="text" id="veiculo" name="veiculo" required>
+        </div>
+
+        <div class="form-group">
+          <label for="servico">Tipo de Serviço</label>
+          <select id="servico" name="servico" required>
+            <option value="">Selecione o serviço</option>
+            <option value="funilaria">Funilaria</option>
+            <option value="pintura">Pintura</option>
+            <option value="funilaria-pintura">Funilaria + Pintura</option>
+            <option value="protecao">Proteção Veicular</option>
+            <option value="outros">Outros</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="descricao">Descrição do Problema</label>
+          <textarea id="descricao" name="descricao" rows="4" placeholder="Descreva detalhadamente o que precisa ser feito no seu veículo"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Solicitar Orçamento</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    padding: 5rem 0;
+    background: var(--background-light);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-header h2 {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .section-header p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+  }
+
+  /* Grid para Informações em Duas Colunas */
+  .contact-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+
+  .contact-info-section,
+  .location-info-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--primary-color);
+  }
+
+  .contact-info-section h3,
+  .location-info-section h3,
+  .maps-section h3,
+  .quote-form-container h3 {
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Seção do Mapa */
+  .maps-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--primary-color);
+    margin-bottom: 4rem;
+  }
+
+  /* Formulário de Orçamento */
+  .quote-form-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--primary-color);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-icon {
+    font-size: 1.5rem;
+    background: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .contact-details h4 {
+    color: var(--primary-color);
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+  }
+
+  .contact-details p {
+    color: var(--text-light);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .maps-link,
+  .phone-link,
+  .whatsapp-link,
+  .email-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+  }
+
+  .maps-link:hover,
+  .phone-link:hover,
+  .whatsapp-link:hover,
+  .email-link:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+  }
+
+  .maps-container {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    position: relative;
+  }
+
+  .maps-container iframe {
+    display: block;
+    width: 100%;
+  }
+
+  .address-card,
+  .directions-card {
+    background: var(--background-light);
+    padding: 1.5rem;
+    border-radius: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .address-card:hover,
+  .directions-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .address-info h4,
+  .directions-info h4 {
+    color: var(--primary-color);
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .address-info p,
+  .directions-info p {
+    color: var(--text-light);
+    margin: 0.25rem 0;
+    line-height: 1.5;
+  }
+
+  .directions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0 0;
+  }
+
+  .directions-list li {
+    color: var(--text-light);
+    margin: 0.5rem 0;
+    padding: 0.25rem 0;
+    font-size: 0.95rem;
+  }
+
+  .contact-info {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .quote-form-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .quote-form {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e5e5e5;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    font-family: inherit;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--primary-color);
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px hsla(var(--fern-green-hsl), 0.3);
+  }
+
+  .submit-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px hsla(var(--hunter-green-hsl), 0.4);
+  }
+
+  @media (max-width: 768px) {
+    .contact-section {
+      padding: 3rem 0;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+    }
+
+    /* Grid responsivo para mobile */
+    .contact-info-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .contact-info-section,
+    .location-info-section,
+    .maps-section,
+    .quote-form-container {
+      padding: 1.5rem;
+    }
+
+    .maps-container iframe {
+      height: 300px;
+    }
+
+    .address-card,
+    .directions-card {
+      padding: 1rem;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-item {
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      gap: 1rem;
+    }
+
+    .directions-list {
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .contact-info-grid {
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-info-section,
+    .location-info-section,
+    .maps-section,
+    .quote-form-container {
+      padding: 1rem;
+    }
+
+    .contact-info-section h3,
+    .location-info-section h3,
+    .maps-section h3,
+    .quote-form-container h3 {
+      font-size: 1.3rem;
+      text-align: center;
+    }
+
+    .maps-container iframe {
+      height: 250px;
+    }
+
+    .address-card,
+    .directions-card {
+      padding: 0.75rem;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .contact-item {
+      flex-direction: column;
+      text-align: center;
+      gap: 0.5rem;
+    }
+
+    .directions-list {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .directions-list li {
+      font-size: 0.9rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('orcamento') as HTMLFormElement;
+
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Get form data
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData);
+
+        // Create WhatsApp message
+        const message = `Olá! Gostaria de solicitar um orçamento:
+
+            Nome: ${data.nome}
+            Telefone: ${data.telefone}
+            E-mail: ${data.email}
+            Veículo: ${data.veiculo}
+            Serviço: ${data.servico}
+            Descrição: ${data.descricao}`;
+
+        // WhatsApp API URL (replace with actual number)
+        const whatsappURL = `https://wa.me/55119945822626?text=${encodeURIComponent(message)}`;
+
+        // Open WhatsApp
+        window.open(whatsappURL, '_blank');
+
+        // Reset form
+        form.reset();
+
+        // Show success message
+        alert('Redirecionando para o WhatsApp para enviar seu orçamento!');
+      });
+    }
+  });
+</script>

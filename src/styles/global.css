@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  /* New Nature-Inspired Palette */
+  --timberwolf: #dad7cd;
+  --sage: #a3b18a;
+  --fern-green: #588157;
+  --hunter-green: #3a5a40;
+  --brunswick-green: #344e41;
+
+  /* HSL Variants for better control */
+  --timberwolf-hsl: 46, 15%, 83%;
+  --sage-hsl: 82, 20%, 62%;
+  --fern-green-hsl: 119, 19%, 42%;
+  --hunter-green-hsl: 131, 22%, 29%;
+  --brunswick-green-hsl: 150, 20%, 25%;
+
+  /* RGB Variants for transparency effects */
+  --timberwolf-rgb: 218, 215, 205;
+  --sage-green-rgb: 163, 177, 138;
+  --fern-green-rgb: 88, 129, 87;
+  --hunter-green-rgb: 58, 90, 64;
+  --brunswick-green-rgb: 52, 78, 65;
+
+  /* Semantic Color Variables */
+  --primary-color: var(--fern-green);
+  --primary-light: var(--sage);
+  --primary-dark: var(--hunter-green);
+  --accent-color: var(--brunswick-green);
+  --background-light: var(--timberwolf);
+  --text-dark: var(--brunswick-green);
+  --text-light: var(--hunter-green);
+
+  /* Legacy support (keeping for backward compatibility) */
+  --primary-green: var(--fern-green);
+  --secondary-green: var(--hunter-green);
+  --dark-text: var(--brunswick-green);
+  --light-bg: var(--timberwolf);
+
+  /* Gradient Variables */
+  --gradient-primary: linear-gradient(135deg, var(--sage), var(--fern-green));
+  --gradient-hero: linear-gradient(135deg, var(--fern-green), var(--hunter-green), var(--brunswick-green));
+  --gradient-accent: linear-gradient(45deg, var(--timberwolf), var(--sage));
+}
+
+/* Color utility classes */
+.text-timberwolf { color: var(--timberwolf); }
+.text-sage { color: var(--sage); }
+.text-fern-green { color: var(--fern-green); }
+.text-hunter-green { color: var(--hunter-green); }
+.text-brunswick-green { color: var(--brunswick-green); }
+
+.bg-timberwolf { background-color: var(--timberwolf); }
+.bg-sage { background-color: var(--sage); }
+.bg-fern-green { background-color: var(--fern-green); }
+.bg-hunter-green { background-color: var(--hunter-green); }
+.bg-brunswick-green { background-color: var(--brunswick-green); }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+  font-size: clamp(14px, 4vw, 16px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--background-light);
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  html {
+    font-size: clamp(14px, 3.5vw, 16px);
+  }
+
+  body {
+    font-size: 0.9rem;
+  }
+}
+
+/* Performance optimizations */
+img, picture, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import SmoothScroll from '../components/SmoothScroll.astro';
+---
+
+<Layout
+  title="PandaCar - Funilaria e Pintura Automotiva em Osasco"
+  description="Especialistas em funilaria e pintura automotiva em Osasco. Mais de 10 anos de experiência, orçamento gratuito e garantia de qualidade. Atendimento no Veloso, Osasco - SP."
+>
+  <main>
+    <Hero />
+    <Services />
+    <About />
+    <Contact />
+  </main>
+  <Footer />
+  <SmoothScroll />
+</Layout>
+
+<style>
+  main {
+    padding-top: 0;
+  }
+</style>

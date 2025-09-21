@@ -1,0 +1,198 @@
+---
+---
+
+<section id="servicos" class="services-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Nossos Serviços</h2>
+      <p>Oferecemos serviços completos de funilaria e pintura automotiva com qualidade garantida</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Funilaria</h3>
+        <p>Reparo de amassados, riscos e danos estruturais em lataria com técnicas modernas e equipamentos de ponta.</p>
+        <ul>
+          <li>Reparo de amassados</li>
+          <li>Soldas e restaurações</li>
+          <li>Substituição de peças</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Pintura Automotiva</h3>
+        <p>Pintura completa ou parcial com tintas de alta qualidade e acabamento profissional.</p>
+        <ul>
+          <li>Pintura completa</li>
+          <li>Retoque e polimento</li>
+          <li>Pintura personalizada</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🛡️</div>
+        <h3>Proteção Veicular</h3>
+        <p>Aplicação de películas protetivas e enceramento para manter seu veículo sempre protegido.</p>
+        <ul>
+          <li>Enceramento profissional</li>
+          <li>Películas protetivas</li>
+          <li>Proteção de faróis</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Serviços Rápidos</h3>
+        <p>Reparos menores e emergenciais com atendimento ágil para sua conveniência.</p>
+        <ul>
+          <li>Reparo de riscos</li>
+          <li>Polimento express</li>
+          <li>Pequenos reparos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-section {
+    padding: 5rem 0;
+    background: var(--background-light);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-header h2 {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .section-header p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+  }
+
+  .service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px hsla(var(--fern-green-hsl), 0.2);
+  }
+
+  .service-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .service-card p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .service-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+  }
+
+  .service-card li {
+    padding: 0.5rem 0;
+    color: var(--text-light);
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .service-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+  }
+
+  @media (max-width: 768px) {
+    .services-section {
+      padding: 3rem 0;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+    }
+
+    .services-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .service-card ul {
+      text-align: center;
+    }
+
+    .service-card li {
+      text-align: center;
+      padding-left: 0;
+      position: relative;
+    }
+
+    .service-card li::before {
+      position: static;
+      margin-right: 0.5rem;
+    }
+  }
+</style>

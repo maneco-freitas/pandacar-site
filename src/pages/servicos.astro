@@ -1,0 +1,504 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import SmoothScroll from '../components/SmoothScroll.astro';
+import CtaSection from '../components/CtaSection.astro';
+---
+
+<Layout
+  title="Serviços - PandaCar Funilaria e Pintura Automotiva"
+  description="Conheça todos os serviços de funilaria e pintura automotiva da PandaCar em Osasco. Mais de 5 anos de experiência com Rafael, acabamento de fábrica e orçamentos transparentes."
+>
+  <Navbar />
+
+  <main>
+    <!-- Hero Section -->
+    <section class="services-hero">
+      <div class="hero-content">
+        <div class="container">
+          <h1>Nossos Serviços</h1>
+          <p>Especialistas em funilaria e pintura automotiva com mais de 5 anos de experiência</p>
+          <div class="hero-features">
+            <div class="feature">
+              <span class="icon">👨‍🔧</span>
+              <span>Conduzido por Rafael</span>
+            </div>
+            <div class="feature">
+              <span class="icon">🎨</span>
+              <span>Acabamento de Fábrica</span>
+            </div>
+            <div class="feature">
+              <span class="icon">📋</span>
+              <span>Orçamentos Transparentes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Services -->
+    <section class="main-services">
+      <div class="container">
+        <h2>Serviços Especializados</h2>
+
+        <div class="services-grid">
+          <!-- Funilaria -->
+          <div class="service-card featured">
+            <div class="service-header">
+              <div class="service-icon">🔧</div>
+              <h3>Funilaria Completa</h3>
+              <span class="badge">Especialidade</span>
+            </div>
+            <div class="service-content">
+              <p>Reparo completo de lataria com técnicas modernas e equipamentos de ponta. Transformamos veículos danificados em perfeito estado.</p>
+              <ul class="service-features">
+                <li>Reparo de amassados e deformações</li>
+                <li>Soldas e restaurações estruturais</li>
+                <li>Substituição de peças danificadas</li>
+                <li>Alinhamento e ajustes de carroceria</li>
+                <li>Proteção anticorrosiva</li>
+              </ul>
+              <div class="service-guarantee">
+                <span class="guarantee-icon">🛡️</span>
+                <span>Garantia de qualidade em todos os reparos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pintura Automotiva -->
+          <div class="service-card featured">
+            <div class="service-header">
+              <div class="service-icon">🎨</div>
+              <h3>Pintura Automotiva</h3>
+              <span class="badge">Acabamento de Fábrica</span>
+            </div>
+            <div class="service-content">
+              <p>Pintura automotiva com acabamento de fábrica usando materiais de alta qualidade e técnicas profissionais.</p>
+              <ul class="service-features">
+                <li>Pintura completa do veículo</li>
+                <li>Retoque e reparos localizados</li>
+                <li>Pintura personalizada</li>
+                <li>Preparação e primer de qualidade</li>
+                <li>Verniz protetor UV</li>
+              </ul>
+              <div class="service-guarantee">
+                <span class="guarantee-icon">✨</span>
+                <span>Resultados excelentes garantidos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Restauração -->
+          <div class="service-card">
+            <div class="service-header">
+              <div class="service-icon">🚗</div>
+              <h3>Restauração de Veículos</h3>
+            </div>
+            <div class="service-content">
+              <p>Restauração completa de veículos antigos e clássicos, devolvendo a beleza e valor original.</p>
+              <ul class="service-features">
+                <li>Avaliação completa do veículo</li>
+                <li>Restauração de carroceria</li>
+                <li>Pintura original ou personalizada</li>
+                <li>Recuperação de peças históricas</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Remoção de Amassados -->
+          <div class="service-card">
+            <div class="service-header">
+              <div class="service-icon">🔨</div>
+              <h3>Remoção de Amassados</h3>
+            </div>
+            <div class="service-content">
+              <p>Técnicas especializadas para remoção de amassados sem danificar a pintura original.</p>
+              <ul class="service-features">
+                <li>Remoção sem repintura</li>
+                <li>Técnicas de PDR (Paintless Dent Repair)</li>
+                <li>Preservação da pintura original</li>
+                <li>Reparo rápido e eficiente</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Polimento -->
+          <div class="service-card">
+            <div class="service-header">
+              <div class="service-icon">✨</div>
+              <h3>Polimento Profissional</h3>
+            </div>
+            <div class="service-content">
+              <p>Polimento e enceramento profissional para devolver o brilho e proteção à pintura.</p>
+              <ul class="service-features">
+                <li>Polimento técnico especializado</li>
+                <li>Remoção de riscos superficiais</li>
+                <li>Enceramento protetor</li>
+                <li>Restauração do brilho original</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+      <div class="container">
+        <h2>Nosso Processo</h2>
+        <p class="section-subtitle">Como trabalhamos para entregar resultados excelentes</p>
+
+        <div class="process-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Avaliação</h3>
+              <p>Análise detalhada do veículo e diagnóstico preciso dos danos</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Orçamento</h3>
+              <p>Orçamento transparente e detalhado sem surpresas</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Execução</h3>
+              <p>Reparo profissional com materiais de qualidade</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Entrega</h3>
+              <p>Veículo entregue em perfeito estado com garantia</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <CtaSection
+      title="Pronto para transformar seu veículo?"
+      description="Solicite um orçamento gratuito e descubra como podemos ajudar"
+    />
+  </main>
+
+  <Footer />
+  <SmoothScroll />
+</Layout>
+
+<style>
+  /* Hero Section */
+  .services-hero {
+    background: linear-gradient(135deg, var(--fern-green), var(--hunter-green));
+    color: white;
+    padding: 8rem 0 4rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+  }
+
+  .services-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, hsla(var(--brunswick-green-hsl), 0.1), transparent);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .services-hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .services-hero p {
+    font-size: 1.3rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    opacity: 0.95;
+  }
+
+  .hero-features {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+  }
+
+  .feature .icon {
+    font-size: 1.5rem;
+  }
+
+  /* Main Services */
+  .main-services {
+    padding: 6rem 0;
+    background: var(--background-light);
+  }
+
+  .main-services h2 {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 4rem;
+    font-weight: 700;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+  }
+
+  .service-card.featured::before {
+    height: 6px;
+    background: var(--gradient-hero);
+  }
+
+  .service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px hsla(var(--fern-green-hsl), 0.2);
+  }
+
+  .service-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .service-icon {
+    font-size: 2.5rem;
+    background: var(--background-light);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .service-header h3 {
+    color: var(--text-dark);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    flex: 1;
+  }
+
+  .badge {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    position: absolute;
+    top: -1rem;
+    right: -25px;
+  }
+
+  .service-content p {
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+  }
+
+  .service-features li {
+    padding: 0.5rem 0;
+    color: var(--text-light);
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .service-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+  }
+
+  .service-guarantee {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--background-light);
+    padding: 1rem;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-color);
+  }
+
+  .guarantee-icon {
+    font-size: 1.2rem;
+  }
+
+  /* Process Section */
+  .process-section {
+    padding: 6rem 0;
+    background: white;
+  }
+
+  .process-section h2 {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    margin-bottom: 4rem;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .step {
+    text-align: center;
+    position: relative;
+  }
+
+  .step-number {
+    width: 80px;
+    height: 80px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 10px 30px hsla(var(--fern-green-hsl), 0.3);
+  }
+
+  .step-content h3 {
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .step-content p {
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .services-hero {
+      padding: 6rem 0 3rem;
+    }
+
+    .hero-features {
+      gap: 1rem;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .main-services, .process-section {
+      padding: 4rem 0;
+    }
+
+    .services-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      text-align: center;
+    }
+
+    .service-features {
+      text-align: center;
+    }
+
+    .service-features li {
+      text-align: center;
+      padding-left: 0;
+    }
+
+    .service-features li::before {
+      position: static;
+      margin-right: 0.5rem;
+    }
+
+    .process-steps {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+</style>

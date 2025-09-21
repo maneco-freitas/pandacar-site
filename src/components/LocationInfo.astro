@@ -1,0 +1,431 @@
+---
+export interface Props {
+  showMap?: boolean;
+  variant?: 'default' | 'detailed';
+  title?: string;
+}
+
+const {
+  showMap = true,
+  variant = 'default',
+  title = 'Nossa Localização'
+} = Astro.props;
+---
+
+<section class="location-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>{title}</h2>
+      <p>
+        {variant === 'detailed'
+          ? 'Estamos estrategicamente localizados no Veloso, em Osasco, oferecendo fácil acesso para toda a região metropolitana de São Paulo.'
+          : 'Estrategicamente localizada no Veloso, em Osasco, nossa oficina oferece fácil acesso e estacionamento para sua comodidade.'
+        }
+      </p>
+    </div>
+
+    <!-- Informações em Duas Colunas -->
+    <div class="contact-info-grid">
+      <!-- Coluna 1: Informações de Contato -->
+      <div class="contact-info-section">
+        <h3>💬 Entre em Contato</h3>
+
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-details">
+            <h4>Telefone</h4>
+            <p>
+              <a href="tel:+5511994582626" class="phone-link">(11) 9 9458-2626</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-details">
+            <h4>E-mail</h4>
+            <p>
+              <a href="mailto:contato@pandacar.com.br" class="email-link">contato@pandacar.com.br</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">🕒</div>
+          <div class="contact-details">
+            <h4>Horário de Funcionamento</h4>
+            {variant === 'detailed' ? (
+              <div class="schedule-detailed">
+                <div class="schedule-item">
+                  <span class="day">Segunda a Sexta</span>
+                  <span class="time">8h às 18h</span>
+                </div>
+                <div class="schedule-item">
+                  <span class="day">Sábado</span>
+                  <span class="time">8h às 18h</span>
+                </div>
+                <div class="schedule-item">
+                  <span class="day">Domingo</span>
+                  <span class="time">Fechado</span>
+                </div>
+              </div>
+            ) : (
+              <p>Segunda a Sexta: 8h às 18h<br>Sábado: 8h às 18h</p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna 2: Localização e Como Chegar -->
+      <div class="location-info-section">
+        <h3>📍 Nossa Localização</h3>
+
+        <div class="address-card">
+          <div class="contact-icon">📍</div>
+          <div class="address-info">
+            <h4>Endereço</h4>
+            <p><strong>Rua Basilio da Gama, 12 - Veloso</strong></p>
+            <p>Osasco, SP - CEP: 06144-370</p>
+            <a
+              href="https://maps.google.com/?q=Rua+Basilio+da+Gama+12+Veloso+Osasco+SP"
+              target="_blank"
+              rel="noopener"
+              class="maps-link"
+              aria-label="Ver localização no Google Maps"
+            >
+              📱 Abrir no Google Maps
+            </a>
+          </div>
+        </div>
+
+        {variant === 'detailed' && (
+          <div class="directions-card">
+            <div class="contact-icon">🎯</div>
+            <div class="directions-info">
+              <h4>Como Chegar</h4>
+              <p><strong>Fácil acesso por:</strong></p>
+              <ul class="directions-list">
+                <li>🚆 Linha 8-Diamante (CPTM)</li>
+                <li>🚌 Terminal Rodoviário de Osasco</li>
+                <li>🛣️ Marginal Tietê</li>
+                <li>🛤️ Rodovia Raposo Tavares</li>
+              </ul>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+
+    {showMap && (
+      <!-- Mapa em Destaque (Abaixo das Informações) -->
+      <div class="maps-section">
+        <h3>🗺️ Encontre Nossa Oficina</h3>
+        <div class="maps-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0707625743717!2d-46.797863!3d-23.5659019!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cefff1c2e0a627%3A0x802b15e8615b62d6!2sOficina%20PandaCar%3A%20Funilaria%20e%20pintura%20automotiva!5e0!3m2!1spt-BR!2sbr!4v1758378071257!5m2!1spt-BR!2sbr"
+            width="100%"
+            height="400"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localização PandaCar - Funilaria e Pintura Automotiva"
+            aria-label="Mapa com a localização da PandaCar em Osasco"
+          ></iframe>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .location-section {
+    padding: 6rem 0;
+    background: var(--background-light);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-header h2 {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .section-header p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+  }
+
+  /* Grid para Informações em Duas Colunas */
+  .contact-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+
+  .contact-info-section,
+  .location-info-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--primary-color);
+  }
+
+  .contact-info-section h3,
+  .location-info-section h3,
+  .maps-section h3 {
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Seção do Mapa */
+  .maps-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--primary-color);
+    margin-bottom: 4rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-icon {
+    font-size: 1.5rem;
+    background: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .contact-details h4 {
+    color: var(--primary-color);
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+  }
+
+  .contact-details p {
+    color: var(--text-light);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .maps-link,
+  .phone-link,
+  .email-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+  }
+
+  .maps-link:hover,
+  .phone-link:hover,
+  .email-link:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+  }
+
+  .maps-container {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    position: relative;
+  }
+
+  .maps-container iframe {
+    display: block;
+    width: 100%;
+  }
+
+  .address-card,
+  .directions-card {
+    background: var(--background-light);
+    padding: 1.5rem;
+    border-radius: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .address-card:hover,
+  .directions-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .address-info h4,
+  .directions-info h4 {
+    color: var(--primary-color);
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .address-info p,
+  .directions-info p {
+    color: var(--text-light);
+    margin: 0.25rem 0;
+    line-height: 1.5;
+  }
+
+  .directions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0 0;
+  }
+
+  .directions-list li {
+    color: var(--text-light);
+    margin: 0.5rem 0;
+    padding: 0.25rem 0;
+    font-size: 0.95rem;
+  }
+
+  .schedule-detailed {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .schedule-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .schedule-item:last-child {
+    border-bottom: none;
+  }
+
+  .day {
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  .time {
+    color: var(--text-light);
+  }
+
+  @media (max-width: 768px) {
+    .location-section {
+      padding: 4rem 0;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+    }
+
+    /* Grid responsivo para mobile */
+    .contact-info-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .contact-info-section,
+    .location-info-section,
+    .maps-section {
+      padding: 1.5rem;
+    }
+
+    .maps-container iframe {
+      height: 300px;
+    }
+
+    .address-card,
+    .directions-card {
+      padding: 1rem;
+      flex-direction: row;
+      text-align: left;
+    }
+
+    .contact-item {
+      align-items: flex-start;
+      flex-direction: row;
+      text-align: left;
+      gap: 1rem;
+    }
+
+    .directions-list {
+      text-align: left;
+      margin-top: 0.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .contact-info-grid {
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-info-section,
+    .location-info-section,
+    .maps-section {
+      padding: 1rem;
+    }
+
+    .contact-info-section h3,
+    .location-info-section h3,
+    .maps-section h3 {
+      font-size: 1.3rem;
+      text-align: center;
+    }
+
+    .maps-container iframe {
+      height: 250px;
+    }
+
+    .address-card,
+    .directions-card {
+      padding: 0.75rem;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .contact-item {
+      flex-direction: column;
+      text-align: center;
+      gap: 0.5rem;
+    }
+
+    .directions-list {
+      text-align: left;
+      margin-top: 1rem;
+    }
+
+    .directions-list li {
+      font-size: 0.9rem;
+    }
+  }
+</style>

@@ -1,0 +1,215 @@
+---
+import { GoogleAnalytics } from 'astro-analytics';
+import "../styles/global.css";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  ogImage?: string;
+}
+
+const {
+  title = "PandaCar - Funilaria e Pintura Automotiva em Osasco",
+  description = "Funilaria e pintura automotiva em Osasco/SP. Mais de 10 anos de experiência, orçamento gratuito, garantia de qualidade. Especialistas em reparo de colisão, martelinho de ouro e pintura automotiva.",
+  keywords = "funilaria Osasco, pintura automotiva Osasco, reparo colisão, martelinho de ouro, PandaCar, funilaria São Paulo",
+  ogImage = "/black_car.webp"
+} = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const siteURL = Astro.site || "https://pandacar.com.br";
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/black_car.webp" as="image" type="image/webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Icons and manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- SEO Meta Tags -->
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="PandaCar Funilaria e Pintura" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonicalURL.href} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(ogImage, siteURL).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="PandaCar Funilaria e Pintura" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL.href} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, siteURL).href} />
+
+    <!-- Local Business Schema -->
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content="Osasco" />
+    <meta name="geo.position" content="-23.532;-46.792" />
+    <meta name="ICBM" content="-23.532, -46.792" />
+
+    <!-- Performance hints -->
+    <meta name="theme-color" content="#588157" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>{title}</title>
+  </head>
+  <body id="container">
+    <slot />
+    <script type="application/ld+json" is:inline>
+      {
+        "@context": "https://schema.org",
+        "@type": "AutoRepair",
+        "name": "PandaCar Funilaria e Pintura",
+        "description": "Especialistas em funilaria e pintura automotiva em Osasco com mais de 10 anos de experiência. Orçamento gratuito e garantia de qualidade.",
+        "url": "https://pandacar.com.br",
+        "image": "https://pandacar.com.br/black_car.webp",
+        "logo": "https://pandacar.com.br/favicon.svg",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua Basilio da gama, 10 - Veloso",
+          "addressLocality": "Osasco",
+          "addressRegion": "SP",
+          "postalCode": "06144-370",
+          "addressCountry": "BR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -23.532,
+          "longitude": -46.792
+        },
+        "telephone": "+55-11-99458-2626",
+        "email": "contato@pandacar.com.br",
+        "openingHours": ["Mo-Fr 08:00-18:00", "Sa 08:00-12:00"],
+        "priceRange": "$$",
+        "paymentAccepted": ["Cash", "Credit Card", "Debit Card", "Pix"],
+        "currenciesAccepted": "BRL",
+        "areaServed": ["Osasco", "São Paulo", "Carapicuíba", "Barueri", "Cotia"],
+        "serviceType": [
+          "Funilaria Automotiva",
+          "Pintura Automotiva",
+          "Martelinho de Ouro",
+          "Reparo de Colisão",
+          "Restauração Automotiva"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Serviços Automotivos",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Funilaria Automotiva",
+                "description": "Reparo de lataria, soldas e estrutura veicular"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Pintura Automotiva",
+                "description": "Pintura completa e retoque de veículos"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Martelinho de Ouro",
+                "description": "Remoção de amassados sem pintura"
+              }
+            }
+          ]
+        },
+        "review": {
+          "@type": "Review",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": 5,
+            "bestRating": 5
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Cliente Satisfeito"
+          }
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": 4.8,
+          "reviewCount": 150,
+          "bestRating": 5,
+          "worstRating": 1
+        }
+      }
+    </script>
+
+    <!-- Service Worker Registration -->
+    <script is:inline>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+              console.log('SW registered: ', registration);
+            })
+            .catch(registrationError => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+
+    <!-- Core Web Vitals optimization -->
+    <script is:inline>
+      // Preload critical resources
+      const criticalImages = ['/black_car.webp'];
+      criticalImages.forEach(src => {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = src;
+        document.head.appendChild(link);
+      });
+
+      // Optimize LCP by preloading hero image
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            img.classList.remove('lazy');
+            observer.unobserve(img);
+          }
+        });
+      });
+
+      // Apply to lazy loading images
+      document.addEventListener('DOMContentLoaded', () => {
+        const lazyImages = document.querySelectorAll('img[data-src]');
+        lazyImages.forEach(img => observer.observe(img));
+      });
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <GoogleAnalytics id="UA-481396826-1" />
+  </body>
+</html>
